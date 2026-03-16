@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videoclub - Test de Películas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>📼 VIDEOCLUB</h1>
+        <p>Descubre qué película necesitas ver hoy</p>
+    </div>
+
+    <div class="container">
+        <!-- PANTALLA DE BIENVENIDA -->
+        <div id="bienvenida" style="text-align: center; padding: 60px 20px;">
+            <h2 style="color: var(--neon-blue); margin-bottom: 20px; font-size: 2rem;">
+                ¿No sabes qué ver?
+            </h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #ccc; margin-bottom: 30px;">
+                Responde 5 preguntas sobre tu estado de ánimo y te recomendaremos 
+                una película española seleccionada especialmente para ti.
+            </p>
+            <div style="margin: 30px 0;">
+                <span style="display: inline-block; margin: 10px; padding: 10px 20px; border: 1px solid var(--neon-pink); color: var(--neon-pink);">20 Películas</span>
+                <span style="display: inline-block; margin: 10px; padding: 10px 20px; border: 1px solid var(--neon-blue); color: var(--neon-blue);">4 Perfiles</span>
+                <span style="display: inline-block; margin: 10px; padding: 10px 20px; border: 1px solid var(--neon-yellow); color: var(--neon-yellow);">100% Español</span>
+            </div>
+            <button class="btn" onclick="iniciarTest()">🎬 EMPEZAR TEST</button>
+        </div>
+
+        <!-- CONTENEDOR DEL TEST (oculto inicialmente) -->
+        <div id="test-container" class="hidden">
+            <div id="pregunta-container"></div>
+        </div>
+
+        <!-- RESULTADO (oculto inicialmente) -->
+        <div id="resultado-container" class="hidden"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
