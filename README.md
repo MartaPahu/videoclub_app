@@ -10,6 +10,7 @@ Tecnologías
 CapaTecnologíaBackendPython + FlaskBase de datosMySQLFrontendHTML5 + CSS3 + JavaScriptAPIs externasTMDb (carátulas) + YouTube (trailers)
 
 # Estructura del proyecto
+```
 videoclub_app/
 ├── app.py               # Servidor Flask + endpoints API REST
 ├── videoclub.sql        # Script SQL completo
@@ -20,28 +21,38 @@ videoclub_app/
 │   └── img/tv.png       # Imagen pantalla de carga
 └── templates/
     └── index.html       # Plantilla principal
+```
 
 # Instalación local
-bash
 ## 1. Clonar el repositorio
+```bash
 git clone https://github.com/MartaPahu/videoclub_app
 cd videoclub_app
+```
 
 ## 2. Crear y activar entorno virtual
 ### Windows
+```bash
 python -m venv venv
-venv\Scripts\activate       
+venv\Scripts\activate 
+```    
 ### Linuz/macOS
-source venv/bin/activate   
+```bash
+source venv/bin/activate
+```  
 
 ## 3. Instalar dependencias
+```bash
 pip install -r requirements.txt
+```
 
 ## 4. Crear la base de datos
 Abrir MySQL Workbench, abrir videoclub.sql y ejecutar
 
 # Ejecutar la aplicación
+```bash
 python app.py
+```
 Abrir en el navegador: http://localhost:5000
 
 # Funcionalidades
