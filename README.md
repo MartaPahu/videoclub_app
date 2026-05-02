@@ -1,4 +1,4 @@
-📼 VIDEOCLUB
+# 📼 VIDEOCLUB
 
 Aplicación web de recomendación cinematográfica basada en estado de ánimo, centrada en el cine dirigido por mujeres.
 
@@ -9,7 +9,7 @@ El catálogo está formado por 20 películas de directoras españolas — Icíar
 Tecnologías
 CapaTecnologíaBackendPython + FlaskBase de datosMySQLFrontendHTML5 + CSS3 + JavaScriptAPIs externasTMDb (carátulas) + YouTube (trailers)
 
-Estructura del proyecto
+# Estructura del proyecto
 videoclub_app/
 ├── app.py               # Servidor Flask + endpoints API REST
 ├── videoclub.sql        # Script SQL completo
@@ -21,27 +21,30 @@ videoclub_app/
 └── templates/
     └── index.html       # Plantilla principal
 
-Instalación local
-bash# 1. Clonar el repositorio
+# Instalación local
+bash
+## 1. Clonar el repositorio
 git clone https://github.com/MartaPahu/videoclub_app
 cd videoclub_app
 
-# 2. Crear y activar entorno virtual
+## 2. Crear y activar entorno virtual
+### Windows
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Linux / macOS
+venv\Scripts\activate       
+### Linuz/macOS
+source venv/bin/activate   
 
-# 3. Instalar dependencias
+## 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Crear la base de datos
-# Abrir MySQL Workbench, abrir videoclub.sql y ejecutar
+## 4. Crear la base de datos
+Abrir MySQL Workbench, abrir videoclub.sql y ejecutar
 
-# 5. Ejecutar la aplicación
+# Ejecutar la aplicación
 python app.py
 Abrir en el navegador: http://localhost:5000
 
-Funcionalidades
+# Funcionalidades
 
 Test de personalidad cinematográfica de 5 preguntas
 Recomendación aleatoria de la categoría emocional ganadora
@@ -52,5 +55,7 @@ Diseño responsive con estética neón de videoclub de los 90
 Sin registro ni almacenamiento de datos del usuario
 
 
-API REST
-MétodoEndpointDescripciónGET/api/categoriasDevuelve los 4 perfiles emocionalesGET/api/peliculasDevuelve el catálogo completoPOST/api/recomendarRecibe puntuaciones y devuelve película
+# API REST
+MétodoEndpointDescripciónGET/api/categorias: devuelve los 4 perfiles 
+emocionalesGET/api/peliculas: devuelve el catálogo completo
+POST/api/recomendar: recibe puntuaciones y devuelve película
