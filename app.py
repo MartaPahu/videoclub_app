@@ -1,5 +1,6 @@
 from flask import Flask, render_template, jsonify, request
 import mysql.connector
+import os
 
 app = Flask(__name__)
 
@@ -9,10 +10,11 @@ app = Flask(__name__)
 
 def get_db_connection():
     conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Segovia123",
-        database="videoclub"
+        host=os.environ.get('MYSQLHOST', 'localhost'),
+        user=os.environ.get('MYSQLUSER', 'root'),
+        password=os.environ.get('MYSQLPASSWORD', 'Segovia123'),
+        database=os.environ.get('MYSQLDATABASE', 'videoclub'),
+        port=int(os.environ.get('MYSQLPORT', 3306))
     )
     return conn
 
@@ -99,5 +101,5 @@ def api_recomendar():
 # ==========================================
 
 if __name__ == '__main__':
-    print("Iniciando servidor en http://localhost:5000")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(debug=False, host='0.0.0.0', port=port)
