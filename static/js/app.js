@@ -106,7 +106,7 @@ function seleccionarOpcion(index) {
 // MOSTRAR RESULTADO
 async function mostrarResultado() {
     document.getElementById('test-container').classList.add('hidden');
-    
+
     // Mostrar pantalla de carga
     const loadingHtml = `
         <div class="result-card" id="loading-screen">
@@ -126,7 +126,7 @@ async function mostrarResultado() {
             </div>
         </div>
     `;
-    
+
     const container = document.getElementById('resultado-container');
     container.classList.remove('hidden');
     container.innerHTML = loadingHtml;
@@ -175,18 +175,20 @@ async function mostrarPelicula(data) {
                     box-shadow: 0 0 20px ${pelicula.color_hex}; margin-bottom: 20px;">
     ` : '';
 
-    const trailerUrl = pelicula.trailer_url
-        ? pelicula.trailer_url.replace('youtube.com/embed/', 'youtube.com/watch?v=')
-        : null;
+    // Genera siempre una búsqueda en YouTube con título + director
+    const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(pelicula.titulo + ' ' + pelicula.director + ' trailer')}`;
 
-    const trailerBtn = trailerUrl ? `
+    const trailerBtn = `
         <a href="${trailerUrl}" target="_blank" rel="noopener" class="trailer-btn">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="#FF0000">
                 <path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.6 2 12 2 12 2s-4.6 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7 21.7 12 21.8 12 21.8s4.6 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/>
             </svg>
             VER TRAILER
         </a>
-    ` : '';
+    `;
+
+    // Enlace a FilmAffinity con badge naranja en lugar del favicon roto
+    const filmaffinityUrl = `https://www.filmaffinity.com/es/search.php?stype=title&stext=${encodeURIComponent(pelicula.titulo)}`;
 
     const html = `
         <div class="result-card">
@@ -198,10 +200,11 @@ async function mostrarPelicula(data) {
             <div class="pelicula-titulo">${pelicula.titulo}</div>
             <div class="pelicula-meta">
                 ${pelicula.anio} &bull; ${pelicula.director} &bull;
-                <img src="https://www.filmaffinity.com/favicon.ico"
-                    alt="FilmAffinity"
-                    style="width: 16px; height: 16px; vertical-align: middle; margin: 0 4px;">
-                ${pelicula.rating}
+                <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
+                   style="color: inherit; text-decoration: none; vertical-align: middle;">
+                    <span style="background:#ff6600; color:white; font-size:10px; font-weight:bold;
+                                 padding:1px 5px; border-radius:3px; vertical-align:middle; margin: 0 4px;">FA</span>${pelicula.rating}
+                </a>
             </div>
             <div class="pelicula-sinopsis">${pelicula.sinopsis}</div>
             <div style="margin-top: 20px;">
