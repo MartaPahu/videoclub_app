@@ -200,10 +200,20 @@ async function mostrarPelicula(data) {
             <div class="pelicula-titulo">${pelicula.titulo}</div>
             <div class="pelicula-meta">
                 ${pelicula.anio} &bull; ${pelicula.director} &bull;
-                <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
-                   style="color: inherit; text-decoration: none; vertical-align: middle;">
-                    <span style="background:#ff6600; color:white; font-size:10px; font-weight:bold;
-                                 padding:1px 5px; border-radius:3px; vertical-align:middle; margin: 0 4px;">FilmAffinity</span>${pelicula.rating}
+                                <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
+                   style="text-decoration:none; vertical-align:middle; display:inline-flex; align-items:center; gap:4px;">
+                    <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;">
+                      <rect width="14" height="14" rx="2" fill="#ff6600"/>
+                      <rect x="1.5" y="1.5" width="2" height="2" rx="0.3" fill="white"/>
+                      <rect x="1.5" y="5.5" width="2" height="2" rx="0.3" fill="white"/>
+                      <rect x="1.5" y="9.5" width="2" height="2" rx="0.3" fill="white"/>
+                      <rect x="10.5" y="1.5" width="2" height="2" rx="0.3" fill="white"/>
+                      <rect x="10.5" y="5.5" width="2" height="2" rx="0.3" fill="white"/>
+                      <rect x="10.5" y="9.5" width="2" height="2" rx="0.3" fill="white"/>
+                      <rect x="4.5" y="1.5" width="5" height="11" rx="0.5" fill="white"/>
+                    </svg>
+                    <span style="color:#ff6600; font-size:0.8rem; font-weight:bold; font-family:sans-serif; letter-spacing:-0.3px;">filmaffinity</span>
+                    <span style="color:inherit;">${pelicula.rating}</span>
                 </a>
             </div>
             <div class="pelicula-sinopsis">${pelicula.sinopsis}</div>
