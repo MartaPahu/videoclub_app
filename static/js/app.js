@@ -107,7 +107,6 @@ function seleccionarOpcion(index) {
 async function mostrarResultado() {
     document.getElementById('test-container').classList.add('hidden');
 
-    // Mostrar pantalla de carga
     const loadingHtml = `
         <div class="result-card" id="loading-screen">
             <div class="tv-screen">
@@ -175,7 +174,7 @@ async function mostrarPelicula(data) {
                     box-shadow: 0 0 20px ${pelicula.color_hex}; margin-bottom: 20px;">
     ` : '';
 
-    // Genera siempre una búsqueda en YouTube con título + director
+    // Trailer: búsqueda en YouTube
     const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(pelicula.titulo + ' ' + pelicula.director + ' trailer')}`;
 
     const trailerBtn = `
@@ -187,7 +186,7 @@ async function mostrarPelicula(data) {
         </a>
     `;
 
-    // Enlace a FilmAffinity con badge naranja en lugar del favicon roto
+    // FilmAffinity
     const filmaffinityUrl = `https://www.filmaffinity.com/es/search.php?stype=title&stext=${encodeURIComponent(pelicula.titulo)}`;
 
     const html = `
@@ -204,10 +203,14 @@ async function mostrarPelicula(data) {
                    style="text-decoration:none; vertical-align:middle; display:inline-flex; align-items:center; gap:4px;">
                     <img src="https://www.filmaffinity.com/favicon.ico"
                          width="16" height="16" style="vertical-align:middle;"
-                         onerror="this.src='https://cdn.jsdelivr.net/gh/twitter/twemoji@14/assets/svg/1f3ac.svg'">
+                         onerror="this.style.display='none'">
                     <span style="color:#ff6600; font-size:0.85rem; font-weight:bold;">${pelicula.rating}</span>
                 </a>
-                ${pelicula.genero}
+            </div>
+            <div class="pelicula-sinopsis">${pelicula.sinopsis}</div>
+            <div style="margin-top: 20px;">
+                <span style="background: ${pelicula.color_hex}; color: black; padding: 5px 15px; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center;">
+                    ${pelicula.genero}
                 </span>
                 ${pelicula.es_espanola ? '<span style="background: #ff6b6b; color: white; padding: 5px 15px; border-radius: 20px; margin-left: 10px;">Española</span>' : ''}
             </div>
