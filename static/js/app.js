@@ -200,25 +200,13 @@ async function mostrarPelicula(data) {
             <div class="pelicula-titulo">${pelicula.titulo}</div>
             <div class="pelicula-meta">
                 ${pelicula.anio} &bull; ${pelicula.director} &bull;
-                                <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
+                <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
                    style="text-decoration:none; vertical-align:middle; display:inline-flex; align-items:center; gap:4px;">
-                    <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;">
-                      <rect width="14" height="14" rx="2" fill="#ff6600"/>
-                      <rect x="1.5" y="1.5" width="2" height="2" rx="0.3" fill="white"/>
-                      <rect x="1.5" y="5.5" width="2" height="2" rx="0.3" fill="white"/>
-                      <rect x="1.5" y="9.5" width="2" height="2" rx="0.3" fill="white"/>
-                      <rect x="10.5" y="1.5" width="2" height="2" rx="0.3" fill="white"/>
-                      <rect x="10.5" y="5.5" width="2" height="2" rx="0.3" fill="white"/>
-                      <rect x="10.5" y="9.5" width="2" height="2" rx="0.3" fill="white"/>
-                      <rect x="4.5" y="1.5" width="5" height="11" rx="0.5" fill="white"/>
-                    </svg>
-                    <span style="color:#ff6600; font-size:0.8rem; font-weight:bold; font-family:sans-serif; letter-spacing:-0.3px;">filmaffinity</span>
-                    <span style="color:inherit;">${pelicula.rating}</span>
+                    <img src="https://www.filmaffinity.com/favicon.ico"
+                         width="16" height="16" style="vertical-align:middle;"
+                         onerror="this.src='https://cdn.jsdelivr.net/gh/twitter/twemoji@14/assets/svg/1f3ac.svg'">
+                    <span style="color:#ff6600; font-size:0.85rem; font-weight:bold;">${pelicula.rating}</span>
                 </a>
-            </div>
-            <div class="pelicula-sinopsis">${pelicula.sinopsis}</div>
-            <div style="margin-top: 20px;">
-                <span style="background: ${pelicula.color_hex}; color: black; padding: 5px 15px; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center;">
                 ${pelicula.genero}
                 </span>
                 ${pelicula.es_espanola ? '<span style="background: #ff6b6b; color: white; padding: 5px 15px; border-radius: 20px; margin-left: 10px;">Española</span>' : ''}
