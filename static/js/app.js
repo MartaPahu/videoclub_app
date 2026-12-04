@@ -203,7 +203,7 @@ async function mostrarPelicula(data) {
                 <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
                    style="color: inherit; text-decoration: none; vertical-align: middle;">
                     <span style="background:#ff6600; color:white; font-size:10px; font-weight:bold;
-                                 padding:1px 5px; border-radius:3px; vertical-align:middle; margin: 0 4px;">FA</span>${pelicula.rating}
+                                 padding:1px 5px; border-radius:3px; vertical-align:middle; margin: 0 4px;">FilmAffinity</span>${pelicula.rating}
                 </a>
             </div>
             <div class="pelicula-sinopsis">${pelicula.sinopsis}</div>
