@@ -213,10 +213,8 @@ async function mostrarPelicula(data) {
                 ${pelicula.anio} &bull; ${pelicula.director} &bull;
                 <a href="${faUrl}" target="_blank" rel="noopener"
                    style="text-decoration:none; vertical-align:middle; display:inline-flex; align-items:center; gap:4px;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:middle; border-radius:2px;">
-                        <rect width="16" height="16" fill="#ff6600"/>
-                        <text x="8" y="12" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">fa</text>
-                    </svg>
+                    <img src="/static/img/filmaffinity.png" alt="FilmAffinity"
+                         width="20" height="20" style="vertical-align:middle; border-radius:3px; object-fit:contain;">
                     <span style="color:#ff6600; font-size:0.85rem; font-weight:bold;">${faRating}</span>
                 </a>
             </div>
