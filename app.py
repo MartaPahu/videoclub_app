@@ -1,105 +1,73 @@
-from flask import Flask, render_template, jsonify, request
-import mysql.connector
-import os
+import requests
+from bs4 import BeautifulSoup
+from flask import request, jsonify
 
-app = Flask(__name__)
+FA_BASE = 'https://www.filmaffinity.com'
+FA_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                  '(KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+    'Accept-Language': 'es-ES,es;q=0.9'
+}
+_fa_cache = {}
 
-# ==========================================
-# CONEXIÓN A BASE DE DATOS
-# ==========================================
 
-def get_db_connection():
-    conn = mysql.connector.connect(
-        host=os.environ.get('MYSQLHOST', 'localhost'),
-        user=os.environ.get('MYSQLUSER', 'root'),
-        password=os.environ.get('MYSQLPASSWORD', 'Segovia123'),
-        database=os.environ.get('MYSQLDATABASE', 'videoclub'),
-        port=int(os.environ.get('MYSQLPORT', 3306))
-    )
-    return conn
+@app.route('/api/fa-rating')
+def fa_rating():
+    titulo = request.args.get('titulo', '').strip()
+    anio = request.args.get('anio', '').strip()
+    vacio = {'rating': None, 'url': None}
 
-# ==========================================
-# RUTAS DE LA APLICACIÓN
-# ==========================================
+    if not titulo:
+        return jsonify(vacio)
 
-@app.route('/')
-def index():
-    return render_template('index.html')
+    clave = (titulo.lower(), anio)
+    if clave in _fa_cache:
+        return jsonify(_fa_cache[clave])
 
-@app.route('/quiz')
-def quiz():
-    return render_template('quiz.html')
+    try:
+        res = requests.get(
+            f'{FA_BASE}/es/search.php',
+            params={'stype': 'title', 'stext': titulo},
+            headers=FA_HEADERS,
+            timeout=6
+        )
+        res.raise_for_status()
+    except requests.RequestException as e:
+        print(f'FA scraping falló: {e}')
+        return jsonify(vacio)
 
-@app.route('/api/categorias')
-def api_categorias():
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT * FROM categorias')
-    categorias = cursor.fetchall()
-    conn.close()
-    return jsonify(categorias)
+    soup = BeautifulSoup(res.text, 'html.parser')
+    resultado = dict(vacio)
 
-@app.route('/api/peliculas')
-def api_peliculas():
-    categoria = request.args.get('categoria')
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
-
-    if categoria:
-        cursor.execute('''
-            SELECT p.*, c.nombre AS categoria_nombre, c.color_hex
-            FROM peliculas p
-            JOIN categorias c ON p.categoria_id = c.id
-            WHERE c.nombre = %s
-        ''', (categoria,))
+    # Caso 1: FA redirige directo a la ficha (un solo resultado)
+    nota_ficha = soup.select_one('#movie-rat-avg')
+    if nota_ficha:
+        resultado = {
+            'rating': nota_ficha.get_text(strip=True).replace(',', '.'),
+            'url': res.url
+        }
     else:
-        cursor.execute('''
-            SELECT p.*, c.nombre AS categoria_nombre, c.color_hex
-            FROM peliculas p
-            JOIN categorias c ON p.categoria_id = c.id
-        ''')
+        # Caso 2: lista de resultados -> elegimos la del año correcto
+        tarjetas = soup.select('.se-it') or soup.select('.movie-card')
+        elegida = None
+        for t in tarjetas:
+            if anio and anio in t.get_text():
+                elegida = t
+                break
+        if elegida is None and tarjetas:
+            elegida = tarjetas[0]
 
-    peliculas = cursor.fetchall()
-    conn.close()
-    return jsonify(peliculas)
+        if elegida:
+            nota = elegida.select_one('.avgrat-box')
+            enlace = elegida.select_one('.mc-title a') or elegida.select_one('a')
+            href = enlace['href'] if enlace and enlace.has_attr('href') else None
+            if href and href.startswith('/'):
+                href = FA_BASE + href
+            resultado = {
+                'rating': nota.get_text(strip=True).replace(',', '.') if nota else None,
+                'url': href
+            }
 
-@app.route('/api/recomendar', methods=['POST'])
-def api_recomendar():
-    datos = request.get_json()
-
-    puntuaciones = {
-        'Melancólico': datos.get('melancolico', 0),
-        'Energético':  datos.get('energetico', 0),
-        'Reflexivo':   datos.get('reflexivo', 0),
-        'Nostálgico':  datos.get('nostalgico', 0)
-    }
-
-    categoria_ganadora = max(puntuaciones, key=puntuaciones.get)
-
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute('''
-        SELECT p.*, c.nombre AS categoria_nombre, c.color_hex
-        FROM peliculas p
-        JOIN categorias c ON p.categoria_id = c.id
-        WHERE c.nombre = %s
-        ORDER BY RAND()
-        LIMIT 1
-    ''', (categoria_ganadora,))
-
-    pelicula = cursor.fetchone()
-    conn.close()
-
-    return jsonify({
-        'categoria_ganadora': categoria_ganadora,
-        'puntuaciones': puntuaciones,
-        'pelicula': pelicula
-    })
-
-# ==========================================
-# INICIAR
-# ==========================================
-
-if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
-    app.run(debug=False, host='0.0.0.0', port=port)
+    if resultado['rating']:
+        _fa_cache[clave] = resultado
+    return jsonify(resultado)

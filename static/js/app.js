@@ -186,8 +186,20 @@ async function mostrarPelicula(data) {
         </a>
     `;
 
-    // FilmAffinity
-    const filmaffinityUrl = `https://www.filmaffinity.com/es/search.php?stype=title&stext=${encodeURIComponent(pelicula.titulo)}`;
+    // FilmAffinity: nota y enlace desde el backend (scraping).
+    // Si falla, se usa la nota de la BD y el enlace de búsqueda.
+    let faRating = pelicula.rating;
+    let faUrl = `https://www.filmaffinity.com/es/search.php?stype=title&stext=${encodeURIComponent(pelicula.titulo)}`;
+    try {
+        const faRes = await fetch(
+            `/api/fa-rating?titulo=${encodeURIComponent(pelicula.titulo)}&anio=${encodeURIComponent(pelicula.anio)}`
+        );
+        const faData = await faRes.json();
+        if (faData.rating) faRating = faData.rating;
+        if (faData.url) faUrl = faData.url;
+    } catch (e) {
+        console.log('No se pudo obtener la nota de FilmAffinity');
+    }
 
     const html = `
         <div class="result-card">
@@ -199,12 +211,13 @@ async function mostrarPelicula(data) {
             <div class="pelicula-titulo">${pelicula.titulo}</div>
             <div class="pelicula-meta">
                 ${pelicula.anio} &bull; ${pelicula.director} &bull;
-                <a href="${filmaffinityUrl}" target="_blank" rel="noopener"
+                <a href="${faUrl}" target="_blank" rel="noopener"
                    style="text-decoration:none; vertical-align:middle; display:inline-flex; align-items:center; gap:4px;">
-                    <img src="https://www.filmaffinity.com/favicon.ico"
-                         width="16" height="16" style="vertical-align:middle;"
-                         onerror="this.style.display='none'">
-                    <span style="color:#ff6600; font-size:0.85rem; font-weight:bold;">${pelicula.rating}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:middle; border-radius:2px;">
+                        <rect width="16" height="16" fill="#ff6600"/>
+                        <text x="8" y="12" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">fa</text>
+                    </svg>
+                    <span style="color:#ff6600; font-size:0.85rem; font-weight:bold;">${faRating}</span>
                 </a>
             </div>
             <div class="pelicula-sinopsis">${pelicula.sinopsis}</div>
